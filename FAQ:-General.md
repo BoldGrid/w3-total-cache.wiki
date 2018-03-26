@@ -189,3 +189,16 @@ It's quite difficult to recall all of the innovators that have shared their thou
 * [mOo](http://xcache.lighttpd.net/)
 
 Please reach out to all of these people and support their projects if you're so inclined.
+
+
+# Which Enterprise features are currently available?
+
+Enterprise features available:
+* Database cluster
+* Amazon SNS
+
+
+
+# When should I use Amazon SNS?
+
+It should be used when you use load balancing with multiple servers. Using Amazon SNS will make sure that the W3 Total Cache caches for each server is purged when required.
