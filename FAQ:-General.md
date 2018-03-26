@@ -191,7 +191,7 @@ It's quite difficult to recall all of the innovators that have shared their thou
 Please reach out to all of these people and support their projects if you're so inclined.
 
 
-# Which Enterprise features are currently available?
+# Which PRO features are currently available?
 
 Enterprise features available:
 * Database cluster
