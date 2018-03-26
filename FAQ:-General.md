@@ -193,9 +193,20 @@ Please reach out to all of these people and support their projects if you're so 
 
 # Which PRO features are currently available?
 
-Enterprise features available:
+PRO features available:
+* Fragment Cache Extension
+* Genesis Extension
+* WPML Extension
+* Full Site Delivery (FSD)
+* Cache Statistics
 * Database cluster
 * Amazon SNS
+
+
+
+#  How do I enable Pro mode on a site that is not registered, i.e a site that was not used for purchase such as local development site?
+
+Add `define('W3TC_PRO_DEV_MODE', true)` to wp-config.php and resave the license key.
 
 
 
