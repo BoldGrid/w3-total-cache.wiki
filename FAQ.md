@@ -4,3 +4,5 @@ Welcome to the w3-total-cache-public wiki!
 * [[Usage|FAQ: Usage]]
 * [[Minification|FAQ: Minification]]
 * [[CDN|FAQ: CDN]]
+* [[Browser Cache|FAQ: Browser Cache]]
+* [[Compatibility|FAQ: Compatibility]]
