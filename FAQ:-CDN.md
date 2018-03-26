@@ -93,3 +93,76 @@ You should backup your database before performing this operation.
 If the domain name of your site has changed, this tool is useful in updating your posts and pages to use the current addresses. For example, if your site used to be www.domain.com, and you decided to change it to domain.com, the result would either be many "broken" images or many unnecessary redirects (which slow down the visitor's browsing experience). You can use this tool to correct this and similar cases. Correcting the URLs of your images also allows the plugin to do a better job of determining which images are actually hosted with the CDN
     
 As always, it never hurts to back up your database first.
+
+
+
+# How do I set up Full Site Delivery (FSD) with MaxCDN?
+
+* Select CDN provider of your choice in a "Full site mirroring" group of "CDN type" dropdown on "General Settings" page, select MaxCDN there.
+* Go to "CDN" page.
+* Click "Authorize" button
+* Type in API key of your account. You can obtain by following a link in a popup. Opening that link will you will be prompted for your MaxCDN login and password.
+					Select Zone from the list or choose "Add new" to create new zone (type in some friendly name of zone in that case)
+* In a zone setup form you will be notified with the settings required for zone. Tou have only 1 editable field is IP address of your WordPress host. W3 Total Cache tries to guess it, but its not possible to know that in all possible cases.
+* You get success page with information about DNS changes. Now you need to change record of your wordpress host from IP address and replace it to CNAME to specified hostname.
+* It works
+
+
+
+# How do I set up Full Site Delivery (FSD) with CloudFront?
+
+* Select CDN provider of your choice in a "Full site mirroring" group of "CDN type" dropdown on "General Settings" page, select CloudFront there.
+* Go to "CDN" page.
+* Click "Authorize" button
+* Type in Access Key and Secret Key of your account.
+* Select Distribution from the list or choose "Add new" to create new zone (type in some friendly name of zone in that case - that will not be visible anywhere except your AWS control panel)
+* In a distribution setup form you will be notified with the settings required. Tou have only 1 editable field is alternative hostname of your WordPress host. For example if your have myblog.com website with A record pointint to 1.2.3.4 IP, create another one origin.myblog.com DNS record with A record pointint to 1.2.3.4 IP and type in "origin.myblog.com" in this form.
+* You get success page with information about DNS changes. Now you need to change record of your wordpress host from IP address and replace it to CNAME to specified hostname.
+* It works
+
+
+
+# How do I get CloudFront Dynamic Caching to work with full site delivery (FSD)?
+
+First enable Browser Cache and disable "Expires" header. This is because CloudFront does not cache properly when "Expires" headers are set. When using CloudFront and full page caching there are no purging of cached pages when posting
+new posts etc. Cache invalidations in CF is limited per month and also takes up to 15 minutes to complete.
+
+Since there is no purging and you want to people to be able to comment it is recommended to use a hosted commenting software, such as FaceBook Comments or Disqus. If you do not use this comments are not shown after they been posted or approved.
+
+Main step to get CloudFront full page caching working is to have your site on a different domain than the one you want your visitors to see. So you should install or configure your site so its on a separate domain, for example wp.example.com. You will then later configure example.com so its used by CloudFront.
+
+How to configure CloudFront on AWS:
+* Go to <a href="https://console.aws.amazon.com/cloudfront/home">AWS Console</a>
+* Click "Create Distribution"
+* Select "Web"
+* Click "Continue"
+* Enter wp.example.com into "Origin Domain Name"
+* Enter CustomWWW-example.com into "Origin ID"
+* Set Origin Protocol Policy to HTTP Only (CloudFront will connect to my origin using only HTTP).
+* Select "Allow HTTP Methods" - GET, HEAD, PUT, PATCH, DELETE, OPTIONS
+* Select "Forward Query Strings" - Yes
+* Enter example.com (the domain that your visitors will type into their browser) into
+Alternate Domain Names(CNAMESs)
+* Set logging to "On"
+* Enter "webserverlog-example.com" into "Bucket for logs"
+* Enter "stats-logs/" into Log Prefix
+* Enter "CDN for example.com" into Comment.
+* Click "Create Distribution"
+
+Configure DNS
+* Add new CNAME recored for example.com that points to the Domain Name that belongs to the distribution you created previously.
+
+How to configure W3 Total Cache:
+There are two methods to configure W3 Total Cache CDN. Origin Pull "CloudFront" or "Generic mirror". If you want to be able to invalidate URLs from within WordPress you need to use the CloudFront option.
+If you do not configure an CDN the wrong URLs will be used when linking to CSS, JS and other files.
+
+Configure CloudFront:
+* Select Origin Pull (Mirror) Amazon CloudPront on General Page
+* Go to the CDN page.
+* Enter your AWS credentials
+* Enter example.com as an CNAME
+* Save Settings
+
+Configure Generic Mirror:
+* Enter example.com into "Replace site's hostname with:"
+* Save Settings
