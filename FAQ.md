@@ -6,3 +6,5 @@ Welcome to the w3-total-cache-public wiki!
 * [[CDN|FAQ: CDN]]
 * [[Browser Cache|FAQ: Browser Cache]]
 * [[Compatibility|FAQ: Compatibility]]
+* [[Debugging|FAQ: Debugging]]
+* [[Requirements|FAQ: Requirements]]
