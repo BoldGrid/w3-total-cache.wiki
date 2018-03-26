@@ -65,3 +65,9 @@ Yes.
 # What is the intended impact of this plugin on the web hosting landscape?
 
 We feel that shared or virtual hosting providers will begin offering secure containers (similar to what [mediatemple.net](http://mediatemple.net/) does for mySQL and Ruby etc) for opcode caching and memcached. Whoever brings this offering to market first will lower the bar for more web sites/applications (and startups) to build better performing applications with greater ease. The same hosting provider would also possess a new value added service, thereby realizing a competitive advantage in a highly competitive marketplace. Not to mention be able to increase the density of domains per server (or cluster) without shortchanging customers. One day hopefully this plugin will contribute to making web servers greener and reduce the ecological footprint of the web by reducing the computational effort required to deliver high performance rich user experiences. 
+
+
+
+# What is required to use Amazon SNS?
+
+You need to sign up for a [Amazon Web Services account](http://aws.amazon.com/sns/).
