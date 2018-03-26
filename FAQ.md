@@ -9,3 +9,4 @@ Welcome to the w3-total-cache-public wiki!
 * [[Debugging|FAQ: Debugging]]
 * [[Requirements|FAQ: Requirements]]
 * [[Developers|FAQ: Developers]]
+* [[Extensions|FAQ: Extensions]]
