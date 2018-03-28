@@ -1,3 +1,3 @@
 Installation and configuration instructions:
-* [[FAQ:-Installation:-Apache|Apache]]
-* [[FAQ:-Installation:-Redis|Redis]]
+* [[Apache|FAQ:-Installation:-Apache]]
+* [[Redis|FAQ:-Installation:-Redis]]
