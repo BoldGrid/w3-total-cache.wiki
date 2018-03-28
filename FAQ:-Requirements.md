@@ -55,8 +55,7 @@ Yes, built from the ground up with scale and current hosting paradigms in mind.
 
 
 
-# I'm a web hosting provider and I heard about this plugin from my clients, is this plugin 
-safe for a shared hosting environment?
+# I'm a web hosting provider and I heard about this plugin from my clients, is this plugin safe for a shared hosting environment?
 
 Yes. 
 
