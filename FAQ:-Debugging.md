@@ -1,5 +1,4 @@
-# I've been using the plugin for some time, I updated one of my other plugins and now it 
-doesn't work anymore. What's up?
+# I've been using the plugin for some time, I updated one of my other plugins and now it doesn't work anymore. What's up?
 
 It's likely the plugin author modified their JS or CSS in the new release and any old CSS or JS you optimized with our plugin has introduced duplicate code as a result (creating a conflict). Simply check out the source code, identify any new CSS or JS and update your CSS and JS optimizations our plugin and you're good to go. 
 
