@@ -47,6 +47,6 @@ You can however try adding `define('FS_METHOD', 'direct');` to wp-config.php to 
         
 
 
-# I get an CloudFlare error message similar too `"certificate verify locations: CAfile: /etc/path/certs/ca-bundle.crt CApath: none "`
+# I get an CloudFlare error message similar too `"certificate verify locations: CAfile: /etc/path/certs/ca-bundle.crt CApath: none"`
 
 This is happens when CURL cannot find the proper location of certificates or the certificates have incorrect permissions. Ask your web host for help addressing this issue.
