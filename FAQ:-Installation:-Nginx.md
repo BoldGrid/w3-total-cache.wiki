@@ -1,10 +1,13 @@
 # Installation
 
-Install `nginx` using software package utility of your operating system.
-```
+Install nginx using software package utility of your operating system.
+
 Centos/RHEL:
+```
 # yum -y install nginx
+```
 Ubuntu/Debian:
+```
 # apt-get -y install nginx
 ```
 
@@ -36,4 +39,10 @@ server {
         include fastcgi_params;
     }
 }
+```
+# Important Note
+
+Do not forget restart nginx service upon request from `W3 Total Cache` plugin when changing it's settings:
+```
+# service nginx restart
 ```
