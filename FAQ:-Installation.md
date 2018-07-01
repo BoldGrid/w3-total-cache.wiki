@@ -4,3 +4,4 @@ Installation and configuration instructions:
 * [[Memcached|FAQ:-Installation:-Memcached]]
 * [[PHP|FAQ:-Installation:-PHP]]
 * [[Redis|FAQ:-Installation:-Redis]]
+* [[Varnish|FAQ:-Installation:-Varnish]]
