@@ -42,7 +42,7 @@ server {
 ```
 # Important Note
 
-Do not forget restart nginx service upon request from `W3 Total Cache` plugin when changing it's settings:
+Do not forget to restart nginx service upon request from `W3 Total Cache` plugin when changing it's settings:
 ```
 # service nginx restart
 ```
