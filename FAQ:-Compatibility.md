@@ -28,7 +28,7 @@ No. Any disk based page caching plugin you're currently using would need to be c
 
 
 
-# Is this plugin comptatible with GD Star Rating?
+# Is this plugin compatible with GD Star Rating?
 
 Yes. Follow these steps:
 * Enable dynamic loading of ratings by checking GD Star Rating -> Settings -> Features "Cache support option"
@@ -43,7 +43,7 @@ You need to enable "User Agent Groups" high and low and add any user agents you 
 
 
 
-# Is this plugin comptatible with TDO Mini Forms?
+# Is this plugin compatible with TDO Mini Forms?
 
 Captcha and recaptcha will work fine, however you will need to prevent any pages with forms from being cached. Add the page's URI to the "Never cache the following pages" box on the Page Cache Settings tab. 
 

@@ -38,7 +38,7 @@ Now go to the General tab and click the "Enable" checkbox and save the settings 
 
 # How do I use an Origin Pull (Mirror) CDN?
 
-Login to your CDN providers control panel or account management area. Following any set up steps they provide, create a new "pull zone" or "bucket" for your site's domain name. If there's a set up wizard or any troubleshooting tips your provider offers, be sure to review them. In the "Content Delivery Network" tab of the plugin, enter the hostname your CDN provider provided in the "replace site's hostname with" field. You should always do a quick check by opening a test file from the CDN hostname, e.g. http://cdn.domain.com/favicon.ico. Troubleshoot with yoru CDN provider until this test is successful.
+Login to your CDN providers control panel or account management area. Following any set up steps they provide, create a new "pull zone" or "bucket" for your site's domain name. If there's a set up wizard or any troubleshooting tips your provider offers, be sure to review them. In the "Content Delivery Network" tab of the plugin, enter the hostname your CDN provider provided in the "replace site's hostname with" field. You should always do a quick check by opening a test file from the CDN hostname, e.g. http://cdn.domain.com/favicon.ico. Troubleshoot with your CDN provider until this test is successful.
 
 Now go to the "General" tab and click the checkbox and save the settings to enable CDN functionality and empty the cache for the changes to take effect.
 
@@ -101,7 +101,7 @@ As always, it never hurts to back up your database first.
 * Select CDN provider of your choice in a "Full site mirroring" group of "CDN type" dropdown on "General Settings" page, select MaxCDN there.
 * Go to "CDN" page.
 * Click "Authorize" button
-* Type in API key of your account. You can obtain by following a link in a popup. Opening that link will you will be prompted for your MaxCDN login and password.
+* Type in API key of your account. You can obtain it by following a link in a popup. When opening that link, you will be prompted for your MaxCDN login and password.
 					Select Zone from the list or choose "Add new" to create new zone (type in some friendly name of zone in that case)
 * In a zone setup form you will be notified with the settings required for zone. Tou have only 1 editable field is IP address of your WordPress host. W3 Total Cache tries to guess it, but its not possible to know that in all possible cases.
 * You get success page with information about DNS changes. Now you need to change record of your wordpress host from IP address and replace it to CNAME to specified hostname.
@@ -116,7 +116,7 @@ As always, it never hurts to back up your database first.
 * Click "Authorize" button
 * Type in Access Key and Secret Key of your account.
 * Select Distribution from the list or choose "Add new" to create new zone (type in some friendly name of zone in that case - that will not be visible anywhere except your AWS control panel)
-* In a distribution setup form you will be notified with the settings required. Tou have only 1 editable field is alternative hostname of your WordPress host. For example if your have myblog.com website with A record pointint to 1.2.3.4 IP, create another one origin.myblog.com DNS record with A record pointint to 1.2.3.4 IP and type in "origin.myblog.com" in this form.
+* In a distribution setup form you will be notified with the settings required. You have only 1 editable field, which is the alternative hostname of your WordPress host. For example if your have myblog.com website with A record pointing to 1.2.3.4 IP, create another one origin.myblog.com DNS record with A record pointing to 1.2.3.4 IP and type in "origin.myblog.com" in this form.
 * You get success page with information about DNS changes. Now you need to change record of your wordpress host from IP address and replace it to CNAME to specified hostname.
 * It works
 
@@ -127,7 +127,7 @@ As always, it never hurts to back up your database first.
 First enable Browser Cache and disable "Expires" header. This is because CloudFront does not cache properly when "Expires" headers are set. When using CloudFront and full page caching there are no purging of cached pages when posting
 new posts etc. Cache invalidations in CF is limited per month and also takes up to 15 minutes to complete.
 
-Since there is no purging and you want to people to be able to comment it is recommended to use a hosted commenting software, such as FaceBook Comments or Disqus. If you do not use this comments are not shown after they been posted or approved.
+Since there is no purging and you want to people to be able to comment it is recommended to use a hosted commenting software, such as Facebook Comments or Disqus. If you do not use this comments are not shown after they been posted or approved.
 
 Main step to get CloudFront full page caching working is to have your site on a different domain than the one you want your visitors to see. So you should install or configure your site so its on a separate domain, for example wp.example.com. You will then later configure example.com so its used by CloudFront.
 
@@ -150,14 +150,14 @@ Alternate Domain Names(CNAMESs)
 * Click "Create Distribution"
 
 Configure DNS
-* Add new CNAME recored for example.com that points to the Domain Name that belongs to the distribution you created previously.
+* Add new CNAME record for example.com that points to the Domain Name that belongs to the distribution you created previously.
 
 How to configure W3 Total Cache:
 There are two methods to configure W3 Total Cache CDN. Origin Pull "CloudFront" or "Generic mirror". If you want to be able to invalidate URLs from within WordPress you need to use the CloudFront option.
 If you do not configure an CDN the wrong URLs will be used when linking to CSS, JS and other files.
 
 Configure CloudFront:
-* Select Origin Pull (Mirror) Amazon CloudPront on General Page
+* Select Origin Pull (Mirror) Amazon CloudFront on General Page
 * Go to the CDN page.
 * Enter your AWS credentials
 * Enter example.com as an CNAME

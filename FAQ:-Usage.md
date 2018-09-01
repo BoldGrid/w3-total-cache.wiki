@@ -124,8 +124,8 @@ After enabling Enterprise mode you will find a area inside Database Cache box on
 
 * You need to visit <a href="https://console.aws.amazon.com/sns/">SNS</a> and sign in /create account.
 * Create a new topic.
-* Copy paste the Topic ARN into correspongding field on the General Settings page. 
-* Enter the corrent <a href="http://docs.aws.amazon.com/general/latest/gr/rande.html#sns_region">SNS region</a> in the corresponding textfield on General Settings page.
+* Copy paste the Topic ARN into corresponding field on the General Settings page. 
+* Enter the correct <a href="http://docs.aws.amazon.com/general/latest/gr/rande.html#sns_region">SNS region</a> in the corresponding textfield on General Settings page.
 * Enter your API key and API secret. You find your API key and API secret under Security Credentials in your Amazon account.
 * Click subscribe.
 * Save settings

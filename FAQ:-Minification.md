@@ -95,7 +95,7 @@ Unfortunately a 400 bad request error may be generated. So use the "Check URI" b
 
 # Does the plugin automatically remove duplicate JS?
 
-No. If you include a script in the minfy settings twice or it already exists in your theme we do not automatically remove the extra code. That's tricky business and it's better for us to just let you make the decisions conscientiously. 
+No. If you include a script in the minify settings twice or it already exists in your theme we do not automatically remove the extra code. That's tricky business and it's better for us to just let you make the decisions conscientiously. 
 
 
 
@@ -120,7 +120,7 @@ Happy to! Login as an administrator, go to the Minify Settings page and check of
 # I'm an advanced theme developer and I want to have different combinations of CSS or JS 
 files on different types of pages in my theme; how is this done?
 
-On the minify settings tab, use the drop-down selection menu to define the CSS or JS files that appear on all pages using the "Default" group first. Then specify unie files for the other pages. 
+On the minify settings tab, use the drop-down selection menu to define the CSS or JS files that appear on all pages using the "Default" group first. Then specify unique files for the other pages. 
 
 
 

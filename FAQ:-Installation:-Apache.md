@@ -85,7 +85,7 @@ Place this file in `/etc/httpd/conf.d/` and restart Apache to enable this in you
 
 An optimized sample configuration file for `mod_expires` and optimized `mod_headers` is available in the ini directory.
 
-mod_expires is installed by default in all Apache installations.   Place this file in `/etc/httpd/conf.d/` and restart Apach to enable this in your Apache configuration
+mod_expires is installed by default in all Apache installations.   Place this file in `/etc/httpd/conf.d/` and restart Apache to enable this in your Apache configuration
 
 *There are a few options in the Performance Plugin you will need to set*
 
