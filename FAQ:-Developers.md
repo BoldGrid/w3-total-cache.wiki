@@ -4,22 +4,45 @@ When you help us! :-) Localization is tricky and we're happy to work with those 
 
 
 
-# How do I implement page fragment caching?
+# What is page fragment cache?
 
-First you need to define W3TC_DYNAMIC_SECURITY in your wp-config.php file.
+"Page fragment cache" dynamically loads content (real-time) on your cached pages by parsing them for specific tags you manually embed. Despite the naming, this feature should not be misunderstood with "Fragment Cache", the premium feature. "Fragment Cache" extends the transient API in WordPress to provide caching and purge policy management for fragments you manually create. It also enables fragment groups, defined by a plugin or theme, which include common operations to be cached using transients.
+
+Page fragment cache cannot be used in combination with Page Cache mode Disk: Enhanced, because that mode will load the cached page directly from Apache or NginX. We recommend using Disk: Basic, which will run PHP to process the requests with the benefit of speeding up responses by loading a cached page instead of building the page from scratch.
+
+# How does page fragment cache work?
+
+W3TC will search for comments explained below and run the PHP code dynamically before sending it to the browser.
+
+The page fragment cache feature is perfect to display things like the current date and time or content based on the visitor's session. To be able to use page fragment cache, you define a static variable in your wp-config.php file like define( 'W3TC_DYNAMIC_SECURITY', 'mysecurestring' );. Also add mfunc and mclude to Ignored comment stems: in the Minify settings if it is enabled.
+
+You are then able to use the mfunc and mclude comments as a replacement of the PHP-tags like this:
+
 ```
-define('W3TC_DYNAMIC_SECURITY', 'somesecurestring');
+<!-- mfunc mysecurestring -->
+if (is_user_logged_in()) {
+    echo '<a href="logout">Logout</a>';
+} else {
+    echo '<a href="login">Login</a>';
+}
+<!-- /mfunc mysecurestring -->
 ```
 
-Edit your templates with the following syntax to ensure that dynamic features remain so. Replace W3TC_DYNAMIC_SECURITY with content of the constant or use echo to print constant:
-                
-* Example 1: `<!-- mfunc mysecurestring any PHP code --><!-- /mfunc mysecurestring -->`
-* Example 2: `<!-- mfunc mysecurestring -->any PHP code<!-- /mfunc mysecurestring -->`
-* Example 3: `<!--MFUNC mysecurestring -->echo rand();<!--/mfunc mysecurestring -->`
-* Example 4: `<!-- mclude mysecurestring path/to/file.php --><!-- /mclude mysecurestring -->`
-* Example 5: `<!-- mclude mysecurestring -->path/to/file.php<!-- /mclude mysecurestring -->`
-               
-Be aware that WordPress functions will not be available.
+```
+<!-- mclude mysecurestring -->path/to/file.php<!-- /mclude mysecurestring -->
+```
+
+You could also shorten it a little bit if you prefer one line of PHP code:
+
+```
+<!-- mfunc mysecurestring echo date('Y-m-d H:i'); --><!-- /mfunc mysecurestring -->
+```
+
+```
+<!-- mclude mysecurestring path/to/file.php --><!-- /mclude mysecurestring -->
+```
+
+If you want to use plugin functions or WordPress functions, like is_user_logged_in() in the example above, you have to enable Late initialization: in the Page Cache settings. Other functions, like the ones you defined in your theme, are not available. They should be defined within the fragment to be able to use them.
               
 
 
