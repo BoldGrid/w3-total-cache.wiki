@@ -120,7 +120,7 @@ As always, it never hurts to back up your database first.
 * You get success page with information about DNS changes. Now you need to change record of your wordpress host from IP address and replace it to CNAME to specified hostname.
 * It works
 
-
+# How do I set up Full Site Delivery (FSD) with StackPath?
 
 # How do I get CloudFront Dynamic Caching to work with full site delivery (FSD)?
 
