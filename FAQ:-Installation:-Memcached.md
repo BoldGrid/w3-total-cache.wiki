@@ -54,3 +54,32 @@ echo '/etc/init.d/memcached' >> /etc/rc.local
 ```
 /etc/init.d/memcached
 ```
+
+## Install PECL memcached module
+Using PECL:
+```
+pecl install memcached
+```
+Or manually:
+```
+cd /usr/local/src
+wget http://pecl.php.net/get/memcache-2.2.6.tgz
+tar -xzf memcache-2.2.6.tgz
+cd memcache-2.2.6
+phpize && ./configure && make && make install
+```
+
+Use the memcache.ini file we prepared for you:
+```
+cp /path/to/your/website/wp-content/plugins/w3-total-cache/ini/memcache.ini /etc/php.d/
+```
+
+Restart Apache:
+```
+/etc/init.d/httpd restart
+```
+
+Test module:
+```
+php -r 'phpinfo();' | grep 'memcache'
+```
