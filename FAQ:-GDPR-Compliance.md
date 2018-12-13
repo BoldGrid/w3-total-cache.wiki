@@ -1,4 +1,4 @@
-# W3 Total Cache GDPR compliance.
+# W3 Total Cache GDPR Compliance
 
 ## What is GDPR?
 GDPR is the new European privacy law that has forced website owners all over the world to update their privacy settings in order to avoid penalties
