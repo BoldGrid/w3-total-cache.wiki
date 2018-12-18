@@ -1,9 +1,5 @@
 # Installation
-Following modules are recommended for installation in order to support various caching mechanisms:
-* php-redis
-* php-memcache
-* php-memcached
-* php-opcache
+The following modules are recommended for installation in order to support various caching methods:
 
 ## Ubuntu/Debian
 ```
@@ -63,7 +59,7 @@ whereis php-config
 whereis apxs
 ```
 
-Installation went successful if the output looks like this:
+Installation was successful if the output looks like this:
 ```
 Installing shared extensions: /usr/lib/php/modules/
 ```
