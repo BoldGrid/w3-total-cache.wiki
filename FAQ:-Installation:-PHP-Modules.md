@@ -155,7 +155,7 @@ Test the module:
 ```
 php -r 'phpinfo();' | grep 'eaccelerator'
 ```
-# New Relic Installation
+# New Relic Module
 
 Find requirements and installation instructions on New Relic website: [Installing New Relic for PHP](https://newrelic.com/docs/php/new-relic-for-php).
 
