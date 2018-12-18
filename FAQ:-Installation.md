@@ -43,10 +43,10 @@ Make sure PCRE is fully installed:
 yum install pcre-devel
 ```
 
-## Installation and configuration instructions:
-* [[Apache|FAQ:-Installation:-Apache-Web-Server]]
-* [[Nginx|FAQ:-Installation:-Nginx]]
-* [[Memcached|FAQ:-Installation:-Memcached]]
-* [[PHP|FAQ:-Installation:-PHP]]
-* [[Redis|FAQ:-Installation:-Redis]]
-* [[Varnish|FAQ:-Installation:-Varnish]]
+## Installation and Configuration Instructions:
+* [[Apache Web Server|FAQ:-Installation:-Apache-Web-Server]]
+* [[Nginx Web Server|FAQ:-Installation:-Nginx]]
+* [[Memcached Service|FAQ:-Installation:-Memcached]]
+* [[PHP Modules|FAQ:-Installation:-PHP]]
+* [[Redis Module|FAQ:-Installation:-Redis]]
+* [[Varnish Reverse Proxy|FAQ:-Installation:-Varnish]]
