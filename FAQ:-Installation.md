@@ -44,7 +44,7 @@ yum install pcre-devel
 ```
 
 ## Installation and configuration instructions:
-* [[Apache|FAQ:-Installation:-Apache]]
+* [[Apache|FAQ:-Installation:-Apache-Web-Server]]
 * [[Nginx|FAQ:-Installation:-Nginx]]
 * [[Memcached|FAQ:-Installation:-Memcached]]
 * [[PHP|FAQ:-Installation:-PHP]]
