@@ -46,7 +46,7 @@ yum install pcre-devel
 ## Installation and Configuration Instructions:
 * [[Apache Web Server|FAQ:-Installation:-Apache-Web-Server]]
 * [[Nginx Web Server|FAQ:-Installation:-Nginx-Web-Server]]
-* [[Memcached Service|FAQ:-Installation:-Memcached-Server]]
+* [[Memcached Server|FAQ:-Installation:-Memcached-Server]]
+* [[Redis Server|FAQ:-Installation:-Redis-Server]]
+* [[Varnish Server|FAQ:-Installation:-Varnish-Server]]
 * [[PHP Modules|FAQ:-Installation:-PHP-Modules]]
-* [[Redis Module|FAQ:-Installation:-Redis-Server]]
-* [[Varnish Reverse Proxy|FAQ:-Installation:-Varnish-Server]]
