@@ -1,7 +1,7 @@
-# Apache Configuration Guide
+# Configuration Guide
 
 **Summary**
-Outlined below are a few of the Apache modules that help optimize your WordPress experience
+Outlined below are a few of the Apache modules that help optimize your WordPress performance
 
 ## mod_deflate
 
@@ -26,8 +26,7 @@ check if the module has been loaded. ajar the Apache base modules configuration 
   
 ### Configuration
 
-To commence using mod_deflate you have to appoint which file symbols should be compressed. On one hand, obvious matter formats can be greatly reduced in size by compression, and that's why it makes sense to register it to HTML, CSS, or JavaScript records. 
-On the other hand, many transmissions formats such as Flash and graphics already have compression in them, and extra compression will be useless.
+To begin using mod_deflate you have to specify which text-based file types should be compressed.
 
 To configure mod_deflate, create a brand-new configuration file `/etc/httpd/conf.d/mod_deflate.conf` with the sample code:
 
@@ -38,7 +37,7 @@ To configure mod_deflate, create a brand-new configuration file `/etc/httpd/conf
 </filesMatch>
 ```
 
-The above code means that when a file matches the continuations .js, .html or .css it will be compressed (collapsed ) through the quality Apache SetOutputFilter directive. You may increase other akin matter file protractions found on your site such as .txt.
+The above code means that when a filename matches the .js, .html or .css files it will be compressed (collapsed ) through the quality Apache SetOutputFilter directive. You may include other file types such as .txt.
 
 **Note**
 ```
@@ -50,10 +49,11 @@ However, it is better to separate such specific configuration parts in a differe
 
 **Configuration Actions**
 
-- **DeflateCompressionLevel** - the compression level to be registered . By default, this level is 9, the advanced level of compression. 1 is the least level of compression. high compression would make the tiny output at the reward of high server CPU usage.
+- **DeflateCompressionLevel** - By default, this level is 9, the advanced level of compression. 1 is the least level of compression. high compression would make the tiny output at the reward of high server CPU usage.
 - **DeflateMemLevel** - the amount of memory zlib, the compressing library, can use. The default ideal is 9 which is also the advanced ideal. To reason precisely the allowed memory you should multiply the DeflateMemLevel ideal by 16K.
-- **DeflateWindowSize** - the compression window size. By default, it's the advanced viable ideal of 15. high number means high compression level, again at the reward of more server resources.
-In most cases, you can leave the above belief Synonyms/Hypernyms to their failures. However, if you suspect your server performance has worsened significantly after using mod_deflate, you configure lower belief Synonyms/Hypernyms in your configuration file `/etc/httpd/conf.d/mod_deflate.conf` like this:
+- **DeflateWindowSize** - By default, it's the advanced viable ideal of 15. high number means high compression level, again at the reward of more server resources.
+
+If you suspect your server performance has worsened significantly after using mod_deflate, you configure lower belief Synonyms/Hypernyms in your configuration file `/etc/httpd/conf.d/mod_deflate.conf` like this:
 
 ```
 DeflateCompressionLevel 1
@@ -86,11 +86,3 @@ Place this file in `/etc/httpd/conf.d/` and restart Apache to enable this in you
 An optimized sample configuration file for `mod_expires` and optimized `mod_headers` is available in the ini directory.
 
 mod_expires is installed by default in all Apache installations.   Place this file in `/etc/httpd/conf.d/` and restart Apache to enable this in your Apache configuration
-
-*There are a few options in the Performance Plugin you will need to set*
-
-- Performance > Browser Cache > Enable the following cache control headers:
-  * Enable Expires Header
-  * Enable Set Cache-Control Header
-  * Enable Set W3 Total Cache Header
-  * Remove query strings from static resources 
