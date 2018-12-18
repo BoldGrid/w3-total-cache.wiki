@@ -1,4 +1,4 @@
-# W3 Total Cache Redis Installation Instructions
+# Installation Instructions
 
 Summary:
 
@@ -6,13 +6,13 @@ This document will walk through the setup and configuration of enabling Redis in
 
 ## Redis Setup
 
-Redis is a very performant solution to give your site a quick speed boost and doesn't take much configuration from your standpoint
+Redis is a very performant solution to give your site a quick speed boost and doesn't require much effort.
 
 **Enabling Redis cache support**
 
-- Make sure that redis you a redis server available for you web servers
+- Make sure that the redis server is accessible from the web application servers
   * Redis installation instructions: https://redis.io/topics/quickstart
-  * If installing redis on a dedicated node, make sure that the web server has access to TCP Port 6379
+  * If installing redis on a dedicated server, make sure that the web application servers have access to TCP Port 6379
   * Add the following at the end of your `/etc/redis/redis.conf` config file
     ```
     maxmemory 2048mb  # This should be 50% of your available RAM in the node 
