@@ -1,13 +1,17 @@
 # Installation
 The following modules are recommended for installation in order to support various caching methods:
-
+* php-redis	
+* php-memcache	
+* php-memcached	
+* php-opcache	
+ 
 ## Ubuntu/Debian
 ```
 apt-get -y install php-redis php-memcache php-memcached php-opcache
 service php*-fpm restart
 ```
 
-# Install memcached module
+# Install Memcached Module
 Using PECL:
 ```
 pecl install memcached
@@ -37,7 +41,7 @@ Test module:
 php -r 'phpinfo();' | grep 'memcache'
 ```
 
-# Install Alternative PHP Cache (APC) module
+# Install Alternative PHP Cache (APC) Module
 Install APC using PECL:
 ```
 pecl install apc
@@ -65,7 +69,7 @@ Installing shared extensions: /usr/lib/php/modules/
 ```
 
 ## Configure APC
-Use the apc.ini file we prepared for your:
+Use the apc.ini file we prepared for you:
 ```
 cp /path/to/your/website/wp-content/plugins/w3-total-cache/ini/apc.ini /etc/php.d/
 ```
@@ -80,7 +84,7 @@ Test the module:
 php -r 'phpinfo();' | grep 'apc'
 ```
 
-# Install XCache
+# Install XCache Module
 ```
 cd /usr/local/src
 wget http://xcache.lighttpd.net/pub/Releases/1.3.2/xcache-1.3.2.tar.gz
@@ -95,12 +99,12 @@ The path for _---with-php-config=_ should be the same as the output of:
 whereis php-config
 ```
 
-Installation went successful if the output looks like this:
+Installation was successful if the output looks like this:
 ```
 Installing shared extensions: /usr/lib/php/modules/
 ```
 
-## Configure XCache
+## Configure XCache Module
 Use the xcache.ini file we prepared for your:
 ```
 cp /path/to/your/website/wp-content/plugins/w3-total-cache/ini/xcache.ini /etc/php.d/
@@ -116,7 +120,7 @@ Test the module:
 php -r 'phpinfo();' | grep 'xcache'
 ```
 
-# Install eAccelerator
+# Install eAccelerator Module
 ```
 cd /usr/local/src
 wget http://autosetup1.googlecode.com/files/eaccelerator-0.9.5.3.tar.bz2
@@ -131,12 +135,12 @@ The path for _---with-php-config=_ should be the same as the output of:
 whereis php-config
 ```
 
-Installation went successful if the output looks like this:
+Installation was successful if the output looks like this:
 ```
 Installing shared extensions: /usr/lib/php/modules/
 ```
 
-## Configure eAccelerator
+## Configure eAccelerator Module
 Use the eaccelerator.ini file we prepared for your:
 ```
 cp /path/to/your/website/wp-content/plugins/w3-total-cache/ini/eaccelerator.ini /etc/php.d/
