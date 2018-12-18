@@ -1,7 +1,7 @@
-## Server preparation
+## Server Preparation
 _Time required: ~1 minute_
 
-Install yum if you don't already have it. Then, if you like, you can update all of your installed software, but do so only if you have the experience and time to double check configurations afterwards:
+Install yum if you don't already have it. Then, if you like, you can update all of your installed software, but do so only if you have the experience and time to double check configurations afterward:
 
 ```
 yum update
