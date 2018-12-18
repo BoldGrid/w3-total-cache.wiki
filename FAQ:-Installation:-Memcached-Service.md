@@ -10,10 +10,10 @@
 yum install libevent libevent-devel memcached
 ```
 
-## Manual installation
+## Manual Installation
 If none of the above works, you should try to install manually.
 
-### Install libevent
+### Install Libevent
 ```
 cd /usr/local/src
 wget http://monkey.org/~provos/libevent-2.0.14-stable.tar.gz
@@ -22,7 +22,7 @@ cd libevent-2.0.12-stable
 ./configure && make && make install
 ```
 
-Installation went successful if the output you see looks like this:
+Installation was successful if the output you see looks like this:
 ```
 Libraries have been installed in: /usr/local/lib
 ```
@@ -32,7 +32,7 @@ echo "/usr/local/lib/" > /etc/ld.so.conf.d/libevent.conf
 ldconfig -v
 ```
 
-### Install memcached
+### Install Memcached
 ```
 cd /usr/local/src
 wget http://memcached.googlecode.com/files/memcached-1.4.6.tar.gz
@@ -41,7 +41,7 @@ cd memcached-1.4.6
 ./configure && make && make install
 ```
 
-## Start automatically on server boot
+## Start Automatically on Server Boot
 ```
 touch /etc/init.d/memcached
 echo '#!/bin/sh -e' >> /etc/init.d/memcached
@@ -50,7 +50,7 @@ chmod u+x /etc/init.d/memcached
 echo '/etc/init.d/memcached' >> /etc/rc.local
 ```
 
-## Start memcached
+## Start Memcached
 ```
 /etc/init.d/memcached
 ```
