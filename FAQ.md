@@ -1,4 +1,4 @@
-Welcome to the w3-total-cache-public wiki!
+Welcome to the wiki!
 
 * [[General|FAQ: General]]
 * [[Usage|FAQ: Usage]]
