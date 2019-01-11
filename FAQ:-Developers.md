@@ -6,7 +6,7 @@ When you help us! :-) Localization is tricky and we're happy to work with those 
 
 # What is page fragment cache?
 
-"Page fragment cache" dynamically loads content (real-time) on your cached pages by parsing them for specific tags you manually embed. Despite the naming, this feature should not be misunderstood with "Fragment Cache", the premium feature. "Page fragment cache" is related to the parsing of templates. "Fragment Cache" adds more complex behaviors to a template or theme. It extends the transient API in WordPress to provide caching and purge policy management for fragments you manually create. It also enables fragment groups, defined by a plugin or theme, which include common operations to be cached using transients.
+"Page fragment cache" dynamically loads content (real-time) on your cached pages by parsing them for specific tags you manually embed. Despite the naming, this feature should not be misunderstood with "Fragment Cache", the premium feature. "Page fragment cache" is related to the parsing of templates. "Fragment Cache" adds more complex behaviors to a template/theme or plugin. It extends the transient API in WordPress to provide caching and purge policy management for fragments you manually create. It also enables fragment groups, defined by a plugin or theme, which include common operations to be cached using transients.
 
 Page fragment cache cannot be used in combination with Page Cache mode Disk: Enhanced, because that mode will load the cached page directly from Apache or NginX. We recommend using Disk: Basic, which will run PHP to process the requests with the benefit of speeding up responses by loading a cached page instead of building the page from scratch.
 
