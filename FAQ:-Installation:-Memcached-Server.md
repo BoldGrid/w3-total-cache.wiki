@@ -16,9 +16,9 @@ If none of the above works, you should try to install manually.
 ### Install Libevent
 ```
 cd /usr/local/src
-wget http://monkey.org/~provos/libevent-2.0.14-stable.tar.gz
-tar -xzf libevent-2.0.12-stable.tar.gz
-cd libevent-2.0.12-stable
+wget https://github.com/libevent/libevent/releases/download/release-2.1.10-stable/libevent-2.1.10-stable.tar.gz
+tar -xzf libevent-2.1.10-stable.tar.gz
+cd libevent-2.1.10-stable
 ./configure && make && make install
 ```
 
