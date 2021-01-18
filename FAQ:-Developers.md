@@ -3,24 +3,25 @@
 When you help us! :-) Localization is tricky and we're happy to work with those willing to support the WordPress community. We will most likely follow the [trends of WordPress](http://en.wordpress.com/stats/) itself to determine which languages are addressed first. 
 
 
+# What is Page Fragment Cache?
 
-# What is page fragment cache?
+"Page Fragment Cache" dynamically loads the content (in real-time) on your cached pages by parsing them for specific tags you manually embed. Despite the naming, this feature should not be misunderstood with "Fragment Cache", the premium feature. "Page Fragment Cache" is related to the parsing of templates. "Fragment Cache" adds more complex behaviors to a template/theme or plugin. It extends the transient API in WordPress to provide caching and purge policy management for fragments you manually create. It also enables fragment groups, defined by a plugin or theme, which include common operations to be cached using transients.
 
-"Page fragment cache" dynamically loads content (real-time) on your cached pages by parsing them for specific tags you manually embed. Despite the naming, this feature should not be misunderstood with "Fragment Cache", the premium feature. "Page fragment cache" is related to the parsing of templates. "Fragment Cache" adds more complex behaviors to a template/theme or plugin. It extends the transient API in WordPress to provide caching and purge policy management for fragments you manually create. It also enables fragment groups, defined by a plugin or theme, which include common operations to be cached using transients.
+Page Fragment Cache cannot be used in combination with Page Cache mode `Disk: Enhanced` because that mode will load the cached page directly from Apache or Nginx. We recommend using `Disk: Basic`, which will run PHP to process the requests with the benefit of speeding up responses by loading a cached page instead of building the page from scratch.  You can use Page Cache engines `Redis` or `Memcached` on dedicated or VPS servers as well.
 
-Page fragment cache cannot be used in combination with Page Cache mode Disk: Enhanced, because that mode will load the cached page directly from Apache or NginX. We recommend using Disk: Basic, which will run PHP to process the requests with the benefit of speeding up responses by loading a cached page instead of building the page from scratch.
+Note: The comment/code blocks should be added to your theme template files as HTML and not within the PHP open (`<?php`) and close (`?>`) tags, as it will cause a PHP parse error/syntax error.  Do not include any sensitive information in your code fragments; the code can be revealed if W3 Total Cache is deactivated, the Page Cache is changed to use an incompatible storage engine, or the defined `W3TC_DYNAMIC_SECURITY` string value is changed or not defined.
 
 # How does page fragment cache work?
 
 W3TC will search for comments explained below and run the PHP code dynamically before sending it to the browser.
 
-The page fragment cache feature is perfect to display things like the current date and time or content based on the visitor's session. To be able to use page fragment cache, you define a static variable in your wp-config.php file like define( 'W3TC_DYNAMIC_SECURITY', 'mysecurestring' );. Also add mfunc and mclude to Ignored comment stems: in the Minify settings if it is enabled.
+The Page Fragment Cache feature is perfect to display things like the current date and time or content based on the visitor's session. To be able to use Page Fragment Cache, you define a static variable in your `wp-config.php` file such as `define( 'W3TC_DYNAMIC_SECURITY', 'mysecurestring' );`.  Please change the string value "mysecurestring" to something unique. Also add `mfunc` and `mclude` to Ignored comment stems: in the Minify settings if it is enabled.
 
-You are then able to use the mfunc and mclude comments as a replacement of the PHP-tags like this:
+You are then able to use the `mfunc` and `mclude` comments as a replacement of the PHP tags like this:
 
 ```
 <!-- mfunc mysecurestring -->
-if (is_user_logged_in()) {
+if ( is_user_logged_in() ) {
     echo '<a href="logout">Logout</a>';
 } else {
     echo '<a href="login">Login</a>';
@@ -35,7 +36,7 @@ if (is_user_logged_in()) {
 You could also shorten it a little bit if you prefer one line of PHP code:
 
 ```
-<!-- mfunc mysecurestring echo date('Y-m-d H:i'); --><!-- /mfunc mysecurestring -->
+<!-- mfunc mysecurestring echo date( 'Y-m-d H:i' ); --><!-- /mfunc mysecurestring -->
 ```
 
 ```
@@ -43,7 +44,6 @@ You could also shorten it a little bit if you prefer one line of PHP code:
 ```
 
 If you want to use plugin functions or WordPress functions, like is_user_logged_in() in the example above, you have to enable Late initialization: in the Page Cache settings. Other functions, like the ones you defined in your theme, are not available. They should be defined within the fragment to be able to use them.
-              
 
 
 # How can I prevent caching directly in my templates etc?
@@ -55,7 +55,6 @@ Several constants are available for these purposes:
 * `define('DONOTMINIFY', true);` Disables minify for a given page.
 * `define('DONOTCDN', true);` Disables content delivery network for a given page.
 * `define('DONOTCACHEOBJECT', true);` Disables object cache for a given page.
-				
 
 
 # How can I flush the cache without using the WP Admin interface?
@@ -75,7 +74,6 @@ if (function_exists('w3tc_flush_post')) {
 	w3tc_flush_post($post_id);
 }
 ```
-			
 
 
 # How do I programmatically modify user agent groups?
@@ -120,7 +118,6 @@ function my_w3tc_mobile_groups($w3tc_groups) {
 }
 add_filter('w3tc_mobile_groups', 'my_w3tc_mobile_groups');
 ```
-			
 
 
 # How do I programmatically modify referrer groups?
@@ -170,9 +167,7 @@ add_filter('w3tc_referrer_groups', 'my_w3tc_referrer_groups');</pre>
 ```
 
 
-
 # How do I remove the W3 Total Cache HTML comment?
-
 
 Define APP_REQUEST in wp-config.php for example:
 ```
@@ -180,7 +175,6 @@ if ($_SERVER['REQUEST_URI'] == '/my-specific-page/') {
     define('APP_REQUEST', 'true');
 }
 ```
-
 
 
 # How can I issue delete and reload APC commands over HTTP/WP-CLI?
@@ -193,7 +187,6 @@ Call `w3tc_opcache_flush( true )` to flush all files.
 To do it locally with `WP-CLI`:
 Call `wp w3-total-cache opcache_flush_file local file1`
 Call `wp w3-total-cache opcache_flush local`
-            
 
 
 # How do I add new extensions?
