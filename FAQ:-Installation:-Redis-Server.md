@@ -85,5 +85,10 @@ Longest transaction:	        1.03
 Shortest transaction:	        0.06
 ```
 
+## Redis Socket Support
+
+W3 Total Cache supports Redis Unix socket.
+All you need to replace the default hostname with a Redis Unix socket (usually `/var/run/redis/redis.sock` or `/var/run/redis/redis.sock:0`) as shown in the example below (Please note that the screenshot shows Memcached, however, the procedure is same)
+![Redis socket](https://www.boldgrid.com/support/wp-content/uploads/2021/02/memcached-unix-socket7a7c584eae4f41ba.png)
 
 
