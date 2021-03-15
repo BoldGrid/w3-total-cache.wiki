@@ -71,8 +71,8 @@ chkconfig memcached on
 #### CentOS 7
 
 ```
-systemctl enable memcached.service
 systemctl start memcached.service
+systemctl enable memcached.service
 ```
 
 If you performed a manual installation then you may need to create a service configuration file before you can enable the service on boot.
